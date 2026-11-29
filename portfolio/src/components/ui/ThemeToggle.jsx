@@ -338,10 +338,6 @@ export default function ThemeToggle() {
         data-cursor-hover
         onClick={() => toggle(thumbRef.current || switchRef.current)}
         className="theme-switch fixed z-[60] lg:hidden"
-        style={{
-          right: "-12px",
-          top: "calc(6svh + min(24vw, 17svh) * 0.85 + 1svh)",
-        }}
       >
         <svg viewBox="0 0 24 24" className="theme-switch-icon theme-switch-sun" aria-hidden="true">
           <circle cx="12" cy="12" r="4" fill="var(--t-detail)" />

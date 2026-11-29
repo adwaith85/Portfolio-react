@@ -1368,7 +1368,7 @@ export default function Intro() {
         }
         if (cancelled) return;
 
-        let useCursors = enabled;
+        let useCursors = enabled && !window.matchMedia("(max-width: 1023.98px)").matches;
         if (enabled) {
           let swarmResolved = false;
           await new Promise((resolve) => {
@@ -1514,35 +1514,62 @@ export default function Intro() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kind]);
 
-  /* mouse depth: PORTFOLIO and the photo both drift, in opposite directions (desktop only) */
   useEffect(() => {
-    const fine = window.matchMedia("(pointer: fine)").matches;
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (!fine || reduced) return;
+    if (reduced) return undefined;
 
-    const ctx = gsap.context(() => {
-      const opts = { duration: 0.9, ease: "power3.out" };
-      const gx = gsap.quickTo(ghost.current, "x", opts);
-      const gy = gsap.quickTo(ghost.current, "y", opts);
+    const mq = window.matchMedia("(min-width: 1024px) and (hover: hover) and (pointer: fine)");
+    let ctx = null;
 
-      const photo = photoDrift.current;
-      const px = photo ? gsap.quickTo(photo, "x", opts) : null;
-      const py = photo ? gsap.quickTo(photo, "y", opts) : null;
+    const resetPos = () => {
+      const targets = [ghost.current, photoDrift.current].filter(Boolean);
+      if (targets.length) gsap.set(targets, { x: 0, y: 0 });
+    };
 
-      const onMove = (e) => {
-        const nx = e.clientX / window.innerWidth - 0.5;
-        const ny = e.clientY / window.innerHeight - 0.5;
-        gx(-nx * 36);
-        gy(-ny * 18);
-        if (px) px(nx * 22);
-        if (py) py(ny * 14);
-      };
+    const teardown = () => {
+      if (ctx) {
+        ctx.revert();
+        ctx = null;
+      }
+    };
 
-      window.addEventListener("mousemove", onMove);
-      return () => window.removeEventListener("mousemove", onMove);
-    }, root);
+    const setup = () => {
+      teardown();
+      if (!mq.matches) {
+        resetPos();
+        return;
+      }
+      ctx = gsap.context(() => {
+        const opts = { duration: 0.9, ease: "power3.out" };
+        const gx = gsap.quickTo(ghost.current, "x", opts);
+        const gy = gsap.quickTo(ghost.current, "y", opts);
+        const photo = photoDrift.current;
+        const px = photo ? gsap.quickTo(photo, "x", opts) : null;
+        const py = photo ? gsap.quickTo(photo, "y", opts) : null;
 
-    return () => ctx.revert();
+        const onMove = (e) => {
+          if (e.pointerType !== "mouse") return;
+          const nx = e.clientX / window.innerWidth - 0.5;
+          const ny = e.clientY / window.innerHeight - 0.5;
+          gx(-nx * 36);
+          gy(-ny * 18);
+          if (px) px(nx * 22);
+          if (py) py(ny * 14);
+        };
+
+        window.addEventListener("pointermove", onMove);
+        return () => window.removeEventListener("pointermove", onMove);
+      }, root);
+    };
+
+    setup();
+    mq.addEventListener("change", setup);
+
+    return () => {
+      mq.removeEventListener("change", setup);
+      teardown();
+      resetPos();
+    };
   }, [kind]);
 
   /* leaving / returning to section 1: finish the build and make sure no cursor stays */
@@ -1597,6 +1624,13 @@ export default function Intro() {
       <Filters />
       <ThemeToggle />
 
+      <p
+        aria-hidden="true"
+        className="pointer-events-none absolute right-[76px] top-[calc(env(safe-area-inset-top,0px)+12px)] z-[5] flex h-7 items-center text-[9.5px] font-semibold uppercase leading-none tracking-[0.14em] text-ink/70 lg:hidden"
+      >
+        Feel on big screen
+      </p>
+
       {/* dust canvas: the powder the photo turns into while you scroll (clipped to this section) */}
       <canvas
         ref={dust}
@@ -1605,7 +1639,7 @@ export default function Intro() {
       />
 
       {/* TOP ROW: both ends stay on one line at every width */}
-      <div className="relative z-[5] flex shrink-0 items-start justify-between gap-2 whitespace-nowrap [text-shadow:0_2px_10px_rgb(var(--shadow-rgb) / 0.9)]">
+      <div className="max-lg:hidden relative z-[5] flex shrink-0 items-start justify-between gap-2 whitespace-nowrap [text-shadow:0_2px_10px_rgb(var(--shadow-rgb) / 0.9)]">
         <p
           data-cursor-hover
           className="font-medium uppercase leading-tight text-muted !text-[clamp(6.5px,2.25vw,0.78rem)] !tracking-[clamp(0em,0.2vw,0.08em)]"
@@ -1636,7 +1670,7 @@ export default function Intro() {
       </div>
 
       {/* GHOST: one solid Anton word, fully visible, centered behind the photo and all content */}
-      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[6svh] z-0 flex justify-center lg:top-[12svh]">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-[4.5svh] z-0 flex justify-center lg:top-[12svh]">
         <div ref={ghost}>
           <span data-ghost className="block select-none whitespace-nowrap font-display text-[min(24vw,17svh)] leading-[0.85] lg:text-[calc(min(20vw,35svh)+6px)]">
             {"PORTFOLIO".split("").map((ch, i) => (
@@ -1659,13 +1693,13 @@ export default function Intro() {
       {/* MAIN: left text in flow, photo below it on mobile; three columns on desktop */}
       <div className="relative z-[3] min-h-0 flex-1 lg:absolute lg:inset-x-gutter lg:bottom-0 lg:top-[30svh] lg:mt-0 lg:grid lg:grid-cols-3 lg:items-center lg:isolate">
         {/* LEFT: hello, name, title, paragraph, location */}
-        <div className="absolute inset-x-0 top-[12.5svh] z-[3] flex justify-center lg:static lg:col-start-1">
+        <div className="absolute inset-x-0 top-[14.5svh] z-[3] flex justify-center lg:static lg:col-start-1">
           <div className="w-full max-w-[28rem] text-left">
             <p className="mb-[1.2svh] pl-[0.4vw] leading-none lg:mb-[0.4svh]">
               <span
                 data-hello
                 data-cursor-hover
-                className="inline-block origin-bottom-left -rotate-[8deg] font-script text-[min(4vw,6svh)] transition-[rotate] duration-300 hover:-rotate-[2deg] max-sm:text-[clamp(2.2rem,9vw,3rem)]"
+                className="inline-block origin-bottom-left -rotate-[8deg] font-script text-[min(4vw,6svh)] transition-[rotate] duration-300 lg:hover:-rotate-[2deg] max-sm:text-[clamp(2.2rem,9vw,3rem)]"
               >
                 Hello, I'm
               </span>
@@ -1686,7 +1720,7 @@ export default function Intro() {
               <span
                 data-title
                 data-cursor-hover
-                className="inline-block transition-colors duration-200 hover:text-ink!"
+                className="inline-block transition-colors duration-200 lg:hover:text-ink!"
               >
                 <span data-title-line className="block">
                   {hero.titleLines[0]}
@@ -1700,7 +1734,7 @@ export default function Intro() {
             <p
               data-sub
               data-cursor-hover
-              className="mt-[1.4svh] max-w-[28rem] text-[min(1rem,2svh)] leading-relaxed text-ink/70 transition-colors duration-300 hover:text-ink max-sm:text-[clamp(0.68rem,1.5svh,0.9rem)] max-sm:leading-[1.4] [@media(max-height:700px)]:leading-snug [@media(max-height:600px)]:hidden lg:mt-[1svh] lg:[@media(max-height:640px)]:hidden"
+              className="mt-[1.4svh] max-w-[28rem] text-[min(1rem,2svh)] leading-relaxed text-ink/70 transition-colors duration-300 lg:hover:text-ink max-sm:text-[clamp(0.68rem,1.5svh,0.9rem)] max-sm:leading-[1.4] [@media(max-height:700px)]:leading-snug [@media(max-height:600px)]:hidden lg:mt-[1svh] lg:[@media(max-height:640px)]:hidden"
             >
               <Typed text={hero.tagline} />
             </p>
@@ -1708,12 +1742,12 @@ export default function Intro() {
             <p
               data-loc
               data-cursor-hover
-              className="label group/loc mt-[1.4svh] flex items-center gap-2.5 transition-colors duration-200 hover:text-ink max-sm:!text-[clamp(0.7rem,1.5svh,0.82rem)] lg:mt-[1.2svh] lg:[@media(max-height:560px)]:hidden"
+              className="max-lg:hidden label group/loc mt-[1.4svh] flex items-center gap-2.5 transition-colors duration-200 lg:hover:text-ink max-sm:!text-[clamp(0.7rem,1.5svh,0.82rem)] lg:mt-[1.2svh] lg:[@media(max-height:560px)]:hidden"
             >
               <svg
                 data-loc-icon
                 viewBox="0 0 24 24"
-                className="size-4 shrink-0 fill-none stroke-red transition-transform duration-300 group-hover/loc:-translate-y-1"
+                className="size-4 shrink-0 fill-none stroke-red transition-transform duration-300 lg:group-hover/loc:-translate-y-1"
                 strokeWidth="1.8"
               >
                 <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z" />
@@ -1730,7 +1764,7 @@ export default function Intro() {
         <div
           data-photo-hover
           data-cursor-hover
-          className="absolute inset-x-0 bottom-[-2svh] z-[1] flex h-[56svh] justify-center lg:static lg:inset-x-auto lg:bottom-auto lg:order-none lg:col-start-2 lg:mt-0 lg:h-auto"
+          className="absolute inset-x-0 bottom-[-2svh] z-[1] flex h-[54svh] justify-center lg:static lg:inset-x-auto lg:bottom-auto lg:order-none lg:col-start-2 lg:mt-0 lg:h-auto"
         >
           <div
             ref={photoDrift}
@@ -1751,16 +1785,10 @@ export default function Intro() {
           </div>
         </div>
 
-        {/* readability gradient under the mobile right block (lower 22svh only) */}
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-[4] h-[22svh] bg-gradient-to-t from-[var(--t-hero-mobile-scrim)] to-transparent lg:hidden"
-        />
-
         {/* RIGHT: stats, CV, socials */}
-        <div className="absolute inset-x-0 bottom-0 z-[5] [text-shadow:0_1px_8px_rgb(var(--shadow-rgb) / 0.85)] lg:static lg:col-start-3 lg:z-[3] lg:ml-auto lg:mt-0 lg:[text-shadow:none]">
-          <div className="relative w-full lg:ml-auto lg:w-[min(36rem,30vw)]">
-            <ul data-stats className="grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-0">
+        <div className="absolute inset-x-0 bottom-0 z-[5] [text-shadow:0_1px_8px_rgb(var(--shadow-rgb) / 0.85)] lg:static lg:col-start-3 lg:z-[3] lg:ml-auto lg:mt-0 lg:[text-shadow:none] max-lg:pb-[max(env(safe-area-inset-bottom),1.6svh)] max-lg:[text-shadow:none]">
+          <div className="relative w-full lg:ml-auto lg:w-[min(36rem,30vw)] max-lg:mx-auto max-lg:max-w-[30rem]">
+            <ul data-stats className="max-lg:hidden grid grid-cols-3 gap-2 lg:grid-cols-1 lg:gap-0">
               {INTRO_STATS.map((s) => (
                 <li key={s.label} data-stat data-cursor-hover className="group/stat relative">
                   <div
@@ -1811,7 +1839,7 @@ export default function Intro() {
             </ul>
 
             {/* Download CV / GitHub / LinkedIn: one never-wrapping row */}
-            <div className="mt-[1.2svh] grid w-full grid-cols-3 gap-2 lg:mt-[2svh]">
+            <div className="mt-0 grid w-full grid-cols-3 gap-2 lg:mt-[2svh]">
               <a
                 data-dl
                 data-cursor-hover

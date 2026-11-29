@@ -268,7 +268,9 @@ const CONTACT_STYLE = `
   box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.16), inset 0 1px 2px rgb(var(--shadow-rgb) / 0.12);
 }
 .contact-field::placeholder { color: rgb(var(--t-ink-rgb) / 0.42); }
-.contact-field:hover { border-color: rgb(var(--t-ink-rgb) / 0.32); }
+@media (hover: hover) and (pointer: fine) {
+  .contact-field:hover { border-color: rgb(var(--t-ink-rgb) / 0.32); }
+}
 .contact-field[aria-invalid="true"] { border-color: var(--t-accent-hover); background: rgb(var(--accent-rgb) / 0.06); }
 .contact-field[aria-invalid="true"]:focus { box-shadow: 0 0 0 4px rgb(var(--accent-rgb) / 0.22), inset 0 1px 2px rgb(var(--shadow-rgb) / 0.12); }
 .contact-field:disabled { opacity: 0.72; cursor: progress; }
@@ -313,7 +315,9 @@ const CONTACT_STYLE = `
   }
   .contact-send:hover:not(:disabled) .contact-send-arrow { translate: 4px 0; }
 }
-.contact-send:active:not(:disabled) { translate: 0 0; scale: 0.985; }
+@media (hover: hover) and (pointer: fine) {
+  .contact-send:active:not(:disabled) { translate: 0 0; scale: 0.985; }
+}
 .contact-send:focus-visible { outline: 2px solid var(--t-accent-hover); outline-offset: 3px; }
 .contact-send:disabled { cursor: progress; }
 .contact-status { text-shadow: none; }
@@ -352,6 +356,9 @@ const CONTACT_STYLE = `
   .contact-send { transition: none; }
   .contact-send:hover,
   .contact-send:active { translate: none; scale: none; }
+}
+@media (hover: none), (pointer: coarse), (max-width: 1023.98px) {
+  .contact-frame canvas { pointer-events: none; }
 }
 `;
 

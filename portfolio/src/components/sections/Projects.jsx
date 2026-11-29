@@ -941,7 +941,8 @@ export default function Projects() {
     }
 
     const listeners = cards.map((card, i) => {
-      const enter = () => {
+      const enter = (e) => {
+        if (e.pointerType !== "mouse") return;
         hovered.add(i);
         pauseFor(i);
       };
@@ -949,7 +950,7 @@ export default function Projects() {
         hovered.delete(i);
         resume();
       };
-      const down = () => pauseFor(i);
+      const down = (e) => { if (e.pointerType !== "mouse") return; pauseFor(i); };
       card.addEventListener("pointerenter", enter);
       card.addEventListener("pointerleave", leave);
       card.addEventListener("pointerdown", down);

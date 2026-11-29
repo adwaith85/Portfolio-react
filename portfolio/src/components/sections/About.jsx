@@ -16,6 +16,8 @@ import {
 import { swarm } from "../cursors/swarmApi";
 import { useTheme } from "../../theme/theme";
 
+const HOVER_OK = "(hover: hover) and (pointer: fine) and (min-width: 1024px)";
+
 const IMG1 = "/img1.webp";
 const IMG2 = "/photo.webp";
 
@@ -146,6 +148,7 @@ function RevealImage({ name }) {
   }, [applyMask]);
 
   const onMouseEnter = useCallback((e) => {
+    if (!window.matchMedia(HOVER_OK).matches) return;
     const r = containerRef.current?.getBoundingClientRect();
     if (!r) return;
     posRef.current = { x: e.clientX - r.left, y: e.clientY - r.top };
@@ -153,6 +156,7 @@ function RevealImage({ name }) {
   }, [animateTo]);
 
   const onMouseMove = useCallback((e) => {
+    if (!window.matchMedia(HOVER_OK).matches) return;
     const r = containerRef.current?.getBoundingClientRect();
     if (!r) return;
     posRef.current = { x: e.clientX - r.left, y: e.clientY - r.top };

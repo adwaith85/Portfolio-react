@@ -606,7 +606,7 @@ export default function WhatIDo() {
       </div>
 
       {/* effort counters */}
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-[1.1vw]">
+      <ul className="grid grid-cols-2 gap-3 max-sm:hidden sm:grid-cols-4 sm:gap-[1.1vw]">
         {stats.map((s) => (
           <li
             key={s.label}

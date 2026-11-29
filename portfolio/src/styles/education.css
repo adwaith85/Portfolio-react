@@ -297,10 +297,15 @@
   box-shadow: 0 18px 34px -18px rgb(var(--shadow-rgb) / 0.9);
   transition: transform 0.25s ease, border-color 0.25s ease;
 }
-.edu-cert[type="button"]:hover .edu-cert-media,
 .edu-cert[type="button"]:focus-visible .edu-cert-media {
   transform: translateY(-4px);
   border-color: rgb(var(--fg-rgb) / 0.55);
+}
+@media (hover: hover) and (pointer: fine) {
+  .edu-cert[type="button"]:hover .edu-cert-media {
+    transform: translateY(-4px);
+    border-color: rgb(var(--fg-rgb) / 0.55);
+  }
 }
 .edu-cert[type="button"]:focus-visible { outline: none; }
 .edu-cert[type="button"]:focus-visible .edu-cert-media {
@@ -480,7 +485,9 @@
   color: var(--color-ink);
   transition: color 0.2s ease;
 }
-.cert-dialog-close:hover { color: var(--color-gold); }
+@media (hover: hover) and (pointer: fine) {
+  .cert-dialog-close:hover { color: var(--color-gold); }
+}
 .cert-dialog-media {
   position: relative;
   flex: 0 0 54%;

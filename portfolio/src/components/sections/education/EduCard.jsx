@@ -1,21 +1,21 @@
 import { useLayoutEffect, useRef } from "react";
 
 /*
-  Largest --fit in [0.8, 1.7] that keeps the card body inside its own box.
+  Largest --fit in [0.45, 1.1] that keeps the card body inside its own box.
   Layout metrics only (no getBoundingClientRect), so card transforms never
   affect the measurement.
 */
 export function fitCard(card) {
   const body = card?.querySelector(".edu-card-body");
   if (!body) return;
-  let low = 0.8;
-  let high = 1.7;
-  let best = 0.8;
-  for (let i = 0; i < 12; i += 1) {
+  let low = 0.45;
+  let high = 1.0;
+  let best = 0.45;
+  for (let i = 0; i < 14; i += 1) {
     const value = (low + high) / 2;
     card.style.setProperty("--fit", value.toFixed(4));
     const fits =
-      body.scrollHeight <= body.clientHeight * 0.96 &&
+      body.scrollHeight <= body.clientHeight &&
       body.scrollWidth <= body.clientWidth;
     if (fits) {
       best = value;
@@ -24,7 +24,7 @@ export function fitCard(card) {
       high = value;
     }
   }
-  card.style.setProperty("--fit", best.toFixed(4));
+  card.style.setProperty("--fit", (best * 0.95).toFixed(4));
 }
 
 export default function EduCard({ card, index }) {
@@ -43,13 +43,7 @@ export default function EduCard({ card, index }) {
 
   return (
     <article ref={ref} className="edu-card" data-edu-card={index} aria-label={card.title}>
-      <span className="edu-card-num" aria-hidden="true">{card.stage}</span>
       <div className="edu-card-body">
-        <p className="edu-card-label">
-          <span className="text-red">{card.level}</span>
-          <span className="edu-card-dot"> · </span>
-          <span className="text-muted">{card.tag}</span>
-        </p>
         <h3 className="edu-card-title display">{card.title}</h3>
         <p className="edu-card-place">{card.place}</p>
         <p className="edu-card-meta">{card.meta}</p>
@@ -69,8 +63,6 @@ export default function EduCard({ card, index }) {
             ))}
           </div>
         )}
-        {card.script && <p className="edu-card-script">{card.script}</p>}
-        {card.next && <p className="edu-card-next">{card.next}</p>}
       </div>
     </article>
   );

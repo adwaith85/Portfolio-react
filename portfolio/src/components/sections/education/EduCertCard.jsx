@@ -89,7 +89,6 @@ export default function EduCertCard({ achievements, onOpen }) {
       data-edu-card="4"
       aria-label={achievements.cardTitle}
     >
-      <span className="edu-card-num" aria-hidden="true">05</span>
       <div className="edu-certs-inner">
         <div className="edu-certs-title">
           <h3 className="display edu-certs-title-head">{achievements.cardTitle}</h3>

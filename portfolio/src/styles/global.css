@@ -501,12 +501,10 @@ html[data-theme="light"] #stack [data-stack-chip] span {
 html[data-theme="light"] :where(
   .label,
   .about-row-value,
-  .edu-card-label,
   .edu-card-place,
   .edu-card-meta,
   .edu-card-studied,
   .edu-card-list li,
-  .edu-card-next,
   .edu-certs-line,
   .edu-certs-kicker,
   .edu-cert-name,
@@ -768,7 +766,6 @@ html[data-theme="light"] #about .about-head-line--red {
 }
 html[data-theme="light"] #education .edu-head-title span:last-child,
 html[data-theme="light"] #education .edu-static-title span:last-child,
-html[data-theme="light"] #education .edu-card-script,
 html[data-theme="light"] #education .edu-card-meta {
   color: var(--t-pine);
 }
@@ -777,6 +774,15 @@ html[data-theme="light"] #education .edu-card {
 }
 html[data-theme="light"] #education .edu-card-chips span {
   border-color: var(--t-pine);
+}
+@media (hover: hover) and (pointer: fine) {
+  html[data-theme="light"] #education .edu-card:not(.edu-card--certs):hover {
+    border-color: var(--t-pine);
+  }
+  html[data-theme="light"] #education .edu-card-chips span:hover {
+    background-color: rgb(var(--t-pine-rgb) / .22);
+    border-color: var(--t-pine);
+  }
 }
 
 /* ---- skills + experience ---- */
@@ -863,7 +869,7 @@ html[data-theme="light"] #about :where(
 }
 
 html[data-theme="light"] #education :where(
-  .edu-card-label span, .edu-card-place, .edu-card-studied,
+  .edu-card-place, .edu-card-studied,
   .edu-card-list li, .edu-certs-line, .edu-static .edu-cert-caption
 ) {
   color: var(--t-ink);
@@ -1082,8 +1088,8 @@ html[data-theme="dark"] #about :where([data-sub], .about-bio) {
 
 /* ---- Education: card text same weight as light (size comes from --edu-boost) ---- */
 html[data-theme="dark"] #education :where(
-  .edu-card-label, .edu-card-place, .edu-card-meta,
-  .edu-card-studied, .edu-card-list li, .edu-card-next
+  .edu-card-place, .edu-card-meta,
+  .edu-card-studied, .edu-card-list li
 ) {
   font-weight: var(--fw-small-light);
 }

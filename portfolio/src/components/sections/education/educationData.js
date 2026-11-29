@@ -13,26 +13,21 @@ export function buildEducationData(content) {
     tagline: content.educationTagline,
   };
 
-  const makeCard = (e, { tag, title = e.title, text = e.studied, chips = e.tools, script = e.story }) => ({
+  const makeCard = (e, { title = e.title, text = e.studied, chips = e.tools } = {}) => ({
     stage: e.stage,
-    level: `LEVEL ${e.stage}`,
-    tag,
     title,
     place: e.place,
     meta: `${e.period} · ${e.status}`,
     studied: text,
     points: e.learned || [],
     chips: chips || [],
-    script: script || "",
-    next: e.next || "",
   });
 
   const cards = [
-    makeCard(school, { tag: school.year || "SCHOOL" }),
-    makeCard(bca, { tag: bca.yearTag || bca.level }),
-    makeCard(mern, { tag: mern.yearTag || mern.level }),
+    makeCard(school),
+    makeCard(bca),
+    makeCard(mern),
     makeCard(now, {
-      tag: "OPEN TO WORK",
       title: "Open to work and grow my talent",
       text: now.note || now.studied,
       chips: now.roles || [],

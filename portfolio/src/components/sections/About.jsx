@@ -282,7 +282,7 @@ export default function About() {
           >
             <Words text={` ${label}`} />
           </p>
-          <h2 className="section-heading about-heading display flex flex-wrap gap-x-[0.28em]">
+          <h2 className="section-heading about-heading display df-heading flex flex-wrap gap-x-[0.28em]">
             <span
               data-h1
               data-cursor-hover

@@ -6,7 +6,7 @@ export default function EducationStatic({ head, cards, achievements, activeIndex
     <div className="edu-static">
       <header className="edu-static-head">
         <p className="label">{head.num} / {head.label}</p>
-        <h2 className="display edu-static-title">
+        <h2 className="display df-heading edu-static-title">
           <span>{head.lines[0]}</span>
           <span className="text-red">{head.lines[1]}</span>
         </h2>
@@ -20,7 +20,7 @@ export default function EducationStatic({ head, cards, achievements, activeIndex
       </div>
 
       <div className="edu-static-achievements">
-        <h2 className="display edu-static-ach-title">
+        <h2 className="display df-heading edu-static-ach-title">
           {achievements.title}<span className="text-red">.</span>
         </h2>
         <p className="edu-static-ach-tagline">{achievements.tagline}</p>

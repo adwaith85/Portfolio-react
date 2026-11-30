@@ -289,11 +289,16 @@ html[data-theme="light"] .sk-arrow svg { animation-name: skArrowBounceFlat; }
 .sk-type { display: block; }
 
 .sk-h1 {
-  font-size: var(--fs-section-heading);
+  font-size: calc(var(--fs-section-heading) * 0.9);
   line-height: .94;
   letter-spacing: -.02em;
   color: var(--color-ink);
   overflow-wrap: anywhere;
+}
+@media (min-width: 1024px) {
+  .sk-h1 {
+    font-size: min(calc(var(--fs-section-heading) * 0.9), calc((min(1200px, 100vw - 1rem - 2 * var(--spacing-gutter)) - 2 * clamp(14px, 3.2vw, 42px) - clamp(18px, 3vw, 48px)) * 0.46 / 8.0657));
+  }
 }
 .sk-desc-row { margin-top: clamp(10px, 1.4svh, 18px); }
 .sk-desc {
@@ -950,7 +955,7 @@ function StopSlide({ stop, index, active, slideRef, fixed = false }) {
       aria-hidden={fixed ? undefined : active !== index}
     >
       <div className="sk-left">
-        <MaskLine as="h2" className="sk-h1 display">
+        <MaskLine as="h2" className="sk-h1 display df-heading">
           <span data-sk-type className="sk-type">
             {headlineTail(stop.h1)}
           </span>
@@ -994,7 +999,7 @@ function ExploreSlide({ stop, exploreRef }) {
   return (
     <div ref={exploreRef} className="sk-explore sk-slide" aria-hidden="true">
       <div className="sk-left">
-        <h2 className="sk-h1 display">{headlineTail(stop.h1)}</h2>
+        <h2 className="sk-h1 display df-heading">{headlineTail(stop.h1)}</h2>
         <p className="sk-desc">{stop.desc}</p>
       </div>
       <div className="sk-right">

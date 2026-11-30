@@ -1061,7 +1061,7 @@ export default function Contact() {
                 <Words text={section.label} />
             </span>
           </p>
-          <h3 className="section-heading display flex flex-nowrap items-baseline gap-x-2 whitespace-nowrap lg:gap-x-4">
+          <h3 className="section-heading display df-heading flex flex-nowrap items-baseline gap-x-2 whitespace-nowrap lg:gap-x-4">
             <span data-contact-h1 className="block w-fit text-ink">
               <Words text={section.headline[0]} />
             </span>

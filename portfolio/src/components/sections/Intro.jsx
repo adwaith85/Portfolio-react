@@ -1721,7 +1721,7 @@ export default function Intro() {
               </span>
             </p>
 
-            <h1 className="display mt-[1.4svh] text-[min(11vw,15svh)] max-sm:text-[clamp(3rem,20vw,5.5rem)] lg:mt-[0.3svh]">
+            <h1 className="display df-heading mt-[1.4svh] text-[min(min(11vw,15svh),calc(min(28rem,100vw_-_2*var(--spacing-gutter))*0.97/5.8365),calc((min(28rem,100vw_-_2*var(--spacing-gutter))_-_1rem)*0.97/5.8365))] max-sm:text-[min(clamp(3rem,20vw,5.5rem),calc(min(28rem,100vw_-_2*var(--spacing-gutter))*0.97/5.8365),calc((min(28rem,100vw_-_2*var(--spacing-gutter))_-_1rem)*0.97/5.8365))] lg:text-[min(min(11vw,15svh),calc(min(28rem,100vw_-_2*var(--spacing-gutter))*0.97/5.8365),calc(min(28rem,(100vw_-_2*var(--spacing-gutter)_-_1rem)/3)*0.97/5.8365))] lg:mt-[0.3svh]">
               <span data-name data-cursor-hover className="group/name relative inline-block">
                 <span data-line className="block w-fit">
                   {firstName}

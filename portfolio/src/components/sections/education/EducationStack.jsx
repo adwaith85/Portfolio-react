@@ -284,7 +284,7 @@ export default function EducationStack({ head, cards, achievements, onOpen }) {
     <div ref={pinRef} className="edu-stage">
       <header className="edu-head">
         <p className="label edu-head-label">{head.num} / {head.label}</p>
-        <h2 className="display edu-head-title">
+        <h2 className="display df-heading edu-head-title">
           <span>{head.lines[0]}</span>
           <span className="text-red">{head.lines[1]}</span>
         </h2>

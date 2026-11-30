@@ -28,6 +28,7 @@ const fonts = {
   body: '"Manrope", sans-serif',
   script: '"Caveat", cursive',
   sans: '"Manrope", sans-serif',
+  heading: '"Notche", "Anton", Impact, sans-serif',
 };
 
 const weights = {
@@ -51,7 +52,7 @@ const radius = {
 };
 
 const sectionHeading = {
-  desktop: "min(5.2vw, 9.5svh)",
+  desktop: "min(4.2vw, 7.7svh)",
   mobile: "clamp(2.4rem, 11vw, 3.6rem)",
   breakpoint: "1023px",
 };
@@ -314,6 +315,7 @@ const cssFor = (mode) => {
     `--t-font-display: ${fonts.display}`,
     `--t-font-script: ${fonts.script}`,
     `--t-font-sans: ${fonts.sans}`,
+    `--t-font-heading: ${fonts.heading}`,
     ...Object.entries(weights).map(([name, value]) => `--t-fw-${name}: ${value}`),
     `--fw-small-light: ${weights.smallLight}`,
     `--fw-body-light: ${weights.bodyLight}`,

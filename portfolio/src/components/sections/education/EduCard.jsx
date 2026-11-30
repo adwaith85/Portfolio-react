@@ -44,7 +44,7 @@ export default function EduCard({ card, index }) {
   return (
     <article ref={ref} className="edu-card" data-edu-card={index} aria-label={card.title}>
       <div className="edu-card-body">
-        <h3 className="edu-card-title display">{card.title}</h3>
+        <h3 className="edu-card-title display df-heading">{card.title}</h3>
         <p className="edu-card-place">{card.place}</p>
         <p className="edu-card-meta">{card.meta}</p>
         <span className="edu-card-rule" aria-hidden="true" />

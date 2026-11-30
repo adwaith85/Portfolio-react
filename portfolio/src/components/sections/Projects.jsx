@@ -1241,7 +1241,7 @@ export default function Projects() {
             className="pointer-events-none absolute left-gutter right-gutter top-[clamp(0.5rem,1.6svh,1.75rem)] z-20 flex flex-col items-start gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-8"
           >
             <div className="min-w-0">
-              <h2 className="section-heading display flex flex-wrap gap-x-[0.28em] leading-[0.9]">
+              <h2 className="section-heading display df-heading flex flex-wrap gap-x-[0.28em] leading-[0.9]">
                 <span data-ph1 className="block w-fit text-ink">
                   <Words text="PROJECTS" />
                 </span>
@@ -1268,7 +1268,7 @@ export default function Projects() {
             data-heading
             className="pointer-events-none absolute inset-0 z-0 flex flex-col items-center justify-center px-gutter transition-opacity duration-[350ms] ease-out"
           >
-            <h2 className="display text-center text-[clamp(4rem,12vw,13rem)] leading-[0.8] tracking-[-0.035em] max-sm:text-[clamp(2.4rem,11vw,3.4rem)]">
+            <h2 className="display df-heading text-center text-[min(clamp(4rem,12vw,13rem),calc((100vw_-_2*var(--spacing-gutter))*0.97/6.5993))] leading-[0.8] tracking-[-0.035em] max-sm:text-[min(clamp(2.4rem,11vw,3.4rem),calc((100vw_-_2*var(--spacing-gutter))*0.97/6.5993))] lg:text-[min(clamp(3.4rem,8.4vw,9rem),calc((100vw_-_2*var(--spacing-gutter))*0.97/6.5993))]">
               <span data-h1 className="block whitespace-nowrap text-ink">
                 <Words text={headline[0]} />
               </span>
@@ -1363,7 +1363,7 @@ export default function Projects() {
         <div className="px-gutter py-[5svh]">
           <header className="flex flex-col items-start gap-2 lg:flex-row lg:items-start lg:justify-between lg:gap-10">
             <div className="min-w-0">
-              <h2 className="display flex flex-wrap gap-x-[0.28em] text-[clamp(1.8rem,6vw,3.2rem)] leading-[0.9]">
+              <h2 className="display df-heading flex flex-wrap gap-x-[0.28em] text-[clamp(1.8rem,6vw,3.2rem)] leading-[0.9]">
                 <span className="block w-fit text-ink">
                   <Words text="PROJECTS" />
                 </span>
@@ -1381,7 +1381,7 @@ export default function Projects() {
           </header>
 
           <header data-heading className="mt-7 flex flex-col gap-4">
-            <h2 className="display text-[clamp(2.4rem,11vw,4rem)] leading-[0.9]">
+            <h2 className="display df-heading text-[clamp(2.4rem,11vw,4rem)] leading-[0.9]">
               <span data-h1 className="block w-fit text-ink">
                 <Words text={headline[0]} />
               </span>

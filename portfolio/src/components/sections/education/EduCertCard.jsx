@@ -91,7 +91,7 @@ export default function EduCertCard({ achievements, onOpen }) {
     >
       <div className="edu-certs-inner">
         <div className="edu-certs-title">
-          <h3 className="display edu-certs-title-head">{achievements.cardTitle}</h3>
+          <h3 className="display df-heading edu-certs-title-head">{achievements.cardTitle}</h3>
           <p className="edu-certs-line">{achievements.cardLine}</p>
           <span className="edu-certs-underline" aria-hidden="true" />
           <p className="edu-certs-kicker">{count} CERTIFICATES</p>

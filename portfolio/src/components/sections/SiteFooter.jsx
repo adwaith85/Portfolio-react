@@ -1121,7 +1121,7 @@ export default function SiteFooter() {
 
           {/* center: the closing line */}
           <div data-f-head className="order-1 min-w-0 text-center md:order-2">
-            <h2 className="display mx-auto text-balance text-[clamp(1.15rem,4vw,3.6rem)] leading-[0.92] tracking-[-0.015em] sm:whitespace-nowrap">
+            <h2 className="display df-heading mx-auto text-balance text-[clamp(1.15rem,4vw,3.6rem)] leading-[0.92] tracking-[-0.015em] sm:whitespace-nowrap sm:text-[min(clamp(1.15rem,4vw,3.6rem),calc(min(100vw_-_2*var(--spacing-gutter),1400px)*0.97/14.4421))] md:text-[min(clamp(1.15rem,4vw,3.6rem),calc((min(100vw_-_2*var(--spacing-gutter),1400px)_-_6rem)*2*0.97/3.7/14.4421))] lg:text-[min(clamp(1.15rem,3.4vw,3.06rem),calc((min(100vw_-_2*var(--spacing-gutter),1400px)_-_6rem)*2*0.97/3.7/14.4421))]">
               <span data-f-h1 className="inline-block text-ink">
                 THANKS FOR
               </span>{" "}

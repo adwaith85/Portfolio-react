@@ -649,7 +649,7 @@ export default function Experience() {
                   </span>{" "}
                 </span>
               </p>
-              <h3 className="display flex flex-wrap items-baseline gap-x-3 text-[clamp(1.7rem,min(4.6vw,7.2svh),3.2rem)] leading-none max-lg:text-[clamp(1.5rem,7vw,2.4rem)]">
+              <h3 className="display df-heading flex flex-wrap items-baseline gap-x-3 text-[clamp(1.7rem,min(4.6vw,7.2svh),3.2rem)] leading-none max-lg:text-[clamp(1.5rem,7vw,2.4rem)]">
                 <span data-flow-h1 className="block w-fit text-ink">
                   <Words text={sg.headline[0]} />
                 </span>
@@ -691,7 +691,7 @@ export default function Experience() {
                     <Words text="Skills From" />
                   </span>
                 </p>
-                <h3 className="section-heading display flex flex-wrap items-baseline gap-x-4 leading-none">
+                <h3 className="section-heading display df-heading flex flex-wrap items-baseline gap-x-4 leading-none">
                   <span data-exp-h1 className="block w-fit text-ink">
                     <Words text="EXPERIENCE" />
                   </span>
@@ -716,7 +716,7 @@ export default function Experience() {
 
                   <h3
                     data-int-role
-                    className="display block w-fit text-[clamp(1.6rem,3.2vw,2.75rem)] leading-none text-ink"
+                    className="display df-heading block w-fit text-[clamp(1.6rem,3.2vw,2.75rem)] leading-none text-ink lg:text-[clamp(1.36rem,2.7vw,2.34rem)]"
                   >
                     <Words text={exp.role} />
                   </h3>

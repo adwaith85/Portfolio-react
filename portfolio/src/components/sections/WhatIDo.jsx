@@ -421,7 +421,7 @@ export default function WhatIDo() {
       {/* heading + "right now" card */}
       <div className="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
         <header className="min-w-0">
-          <h2 className="section-heading display flex flex-wrap gap-x-[0.28em]">
+          <h2 className="section-heading display df-heading flex flex-wrap gap-x-[0.28em] sm:flex-nowrap sm:whitespace-nowrap sm:text-[min(var(--fs-section-heading),calc((100vw_-_2*var(--spacing-gutter)_-_1rem)/11.9792))] lg:text-[min(var(--fs-section-heading),calc((100vw_-_2*var(--spacing-gutter)_-_min(27rem,34vw)_-_2.5rem)/11.9792))]">
             <span data-h1 className="block w-fit">
               <Words text={headline[0]} />
             </span>
@@ -498,7 +498,7 @@ export default function WhatIDo() {
               <div className="relative flex h-full flex-col p-4 lg:p-[min(1.3rem,2.4svh)]">
                 <h3
                   data-title
-                  className="display relative block w-fit text-[min(2.1vw,4.2svh)] max-lg:text-[clamp(1.7rem,7vw,2.2rem)]"
+                  className="display df-heading relative block w-fit text-[min(1.75vw,3.5svh)] max-lg:text-[clamp(1.7rem,7vw,2.2rem)] lg:text-[min(1.75vw,3.5svh,calc(((100vw_-_2*var(--spacing-gutter)_-_3*1.1vw)/4_-_4px_-_2*min(1.3rem,2.4svh))/10.4859))]"
                 >
                   <Words text={c.title} />
                   <i

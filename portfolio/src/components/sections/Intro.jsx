@@ -757,7 +757,7 @@ function buildIntro(root, cursors = true, pre = {}) {
   reserveT(6, 0.82, HOP + 0.18 + 0.05); // ag6 free after letter 3 (~0.81)
   {
     const start = go(6, period, 0.82, { offset: { x: 0.5, y: 0.5 } });
-    tl.to(period, { autoAlpha: 1, scale: 1, color: RED(), duration: 0.18, ease: "back.out(3)" }, start);
+    tl.to(period, { autoAlpha: 1, scale: 1, color: () => RED(), duration: 0.18, ease: "back.out(3)" }, start);
   }
 
   // title lines
@@ -768,7 +768,7 @@ function buildIntro(root, cursors = true, pre = {}) {
     const ag = 7 + i;
     const t = 0.88 + i * 0.12;
     const start = go(ag, line, t, { offset: { x: 0, y: 0.55 } });
-    tl.set(line, { color: INK() }, start);
+    tl.set(line, { color: () => INK() }, start);
     tl.add(
       typeRevealFast(line, {
         duration: 0.4,
@@ -779,9 +779,9 @@ function buildIntro(root, cursors = true, pre = {}) {
     );
     const paintAt = start + 0.4 + 0.03;
     clickAt(ag, paintAt);
-    tl.to(line, { color: RED(), duration: 0.14 }, paintAt);
+    tl.to(line, { color: () => RED(), duration: 0.14 }, paintAt);
   });
-  tl.to(title, { color: RED(), duration: 0.12 }, 1.0 + HOP + 0.4 + 0.08);
+  tl.to(title, { color: () => RED(), duration: 0.12 }, 1.0 + HOP + 0.4 + 0.08);
 
   // paragraph (typed in 3 line-parts by up to 3 cursors)
   {
@@ -1626,7 +1626,7 @@ export default function Intro() {
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute right-[92px] top-[calc(env(safe-area-inset-top,0px)+12px)] z-[5] flex h-7 items-center text-[9.5px] font-semibold uppercase leading-none tracking-[0.14em] text-ink/70 lg:hidden"
+        className="pointer-events-none absolute right-[40px] top-[calc(env(safe-area-inset-top,0px)+17px)] z-[5] flex h-7 items-center text-[9.5px] font-semibold uppercase leading-none tracking-[0.14em] text-ink/70 lg:hidden"
       >
         Feel on big screen
       </p>

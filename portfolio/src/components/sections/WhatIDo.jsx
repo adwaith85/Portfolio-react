@@ -23,7 +23,7 @@ import {
   tiltTiles,
 } from "../../engine/swarmBuild";
 import Logo from "../ui/Logo";
-import { themeColor, useTheme } from "../../theme/theme";
+import { useTheme } from "../../theme/theme";
 
 /* Cursor leases, all 20 agents: heading 2, "right now" card 2,
    four capability cards 3 each, four counters 1 each. */
@@ -38,15 +38,6 @@ const AG = {
   ],
   stats: [[16], [17], [18], [19]],
 };
-
-const NORMAL = () => ({
-  fill: themeColor("cardFill"),
-  edge: themeColor("cardEdge"),
-});
-const HOT = () => ({
-  fill: themeColor("cardFillHot"),
-  edge: themeColor("cardEdgeHot"),
-});
 
 const byName = Object.fromEntries(stack.map((s) => [s.name, s]));
 const toolItem = (n) => byName[n] || { name: n, abbr: n.slice(0, 2) };
@@ -87,17 +78,12 @@ function SelBox({ tag }) {
 
 /* a frame: the colored box (drawn by a cursor), a red top bar, and its content */
 function Shell({ tag, tone = "normal", className = "", children, ...rest }) {
-  useTheme();
-  const colors = tone === "hot" ? HOT() : NORMAL();
   return (
     <div data-frame {...rest} className={`relative ${className}`}>
       <span
         data-bg
         data-tone={tone}
-        data-fill={colors.fill}
-        data-edge={colors.edge}
         className="absolute inset-0 rounded-[var(--radius-card)] border transition-colors duration-300 group-hover/card:border-red/50!"
-        style={{ backgroundColor: colors.fill, borderColor: colors.edge }}
       />
       <i data-bar className="absolute left-0 top-0 h-[2px] w-full origin-left bg-red" />
       <SelBox tag={tag} />
@@ -165,15 +151,7 @@ function drawFrame(tl, f, ag, t0 = 0) {
   );
   tl.add(() => swarm.click(ag), t0 + 1.5);
   if (bg) {
-    tl.to(
-      bg,
-      {
-        backgroundColor: bg.dataset.fill,
-        borderColor: bg.dataset.edge,
-        duration: 0.4,
-      },
-      t0 + 1.5
-    );
+    tl.to(bg, { "--fp": 1, duration: 0.4 }, t0 + 1.5);
   }
   tl.fromTo(
     frame,
@@ -384,28 +362,15 @@ export default function WhatIDo() {
         { autoAlpha: 0 }
       );
       gsap.set(all("[data-now-dot],[data-proof-dot],[data-detail-dot]"), { scale: 0 });
-      gsap.set(all("[data-now-row]"), { borderTopColor: themeColor("rowLine") });
       gsap.set(all("[data-handle]"), { scale: 0 });
       gsap.set(all("[data-bar]"), { scaleX: 0 });
       gsap.set(all("[data-bg]"), {
         clipPath: "inset(0 100% 100% 0)",
-        backgroundColor: themeColor("frameFill"),
-        borderColor: themeColor("frameEdge"),
+        "--fp": 0,
       });
       gsap.set(all("[data-sel]"), { width: "0%", height: "0%" });
       all("[data-num]").forEach((n) => (n.textContent = "0"));
     }, root);
-
-    const refreshColors = () => {
-      all("[data-bg]").forEach((bg) => {
-        const colors = bg.dataset.tone === "hot" ? HOT() : NORMAL();
-        bg.dataset.fill = colors.fill;
-        bg.dataset.edge = colors.edge;
-        gsap.set(bg, { backgroundColor: colors.fill, borderColor: colors.edge });
-      });
-      gsap.set(all("[data-now-row]"), { borderTopColor: themeColor("rowLine") });
-    };
-    window.addEventListener("themechange", refreshColors);
 
     const headingEl = el.querySelector("header");
 
@@ -440,7 +405,6 @@ export default function WhatIDo() {
     const stopTilt = tiltTiles(el, "[data-tile]");
 
     return () => {
-      window.removeEventListener("themechange", refreshColors);
       stopTilt();
       stop();
       clearOverlays(el);

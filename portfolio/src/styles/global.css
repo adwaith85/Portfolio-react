@@ -80,6 +80,23 @@
   overflow-x: clip;
 }
 
+#what-i-do [data-bg] {
+  --fp: 1;
+  background-color: color-mix(in srgb, var(--bg-fill) calc(var(--fp) * 100%), var(--t-frame-fill));
+  border-color: color-mix(in srgb, var(--bg-edge) calc(var(--fp) * 100%), var(--t-frame-edge));
+}
+#what-i-do [data-bg][data-tone="normal"] {
+  --bg-fill: var(--t-card-fill);
+  --bg-edge: var(--t-card-edge);
+}
+#what-i-do [data-bg][data-tone="hot"] {
+  --bg-fill: var(--t-card-fill-hot);
+  --bg-edge: var(--t-card-edge-hot);
+}
+#what-i-do [data-now-row] {
+  border-top-color: var(--t-row-line);
+}
+
 /* ---------- hero first paint: blank until the build takes over ---------- */
 /* The section ships with `intro-prep`; GSAP sets the same elements inline and
    the class is removed in the same layout effect, so a refresh never flashes
@@ -371,16 +388,16 @@ body::after {
 
 /* Mobile switch: a machined bezel, recessed well and engraved day/night icons. */
 .theme-switch {
-  top: calc(env(safe-area-inset-top, 0px) + 12px);
-  right: 14px;
-  width: 68px;
-  height: 34px;
+  top: env(safe-area-inset-top, 0px);
+  right: 0;
+  width: 30px;
+  height: 62px;
   padding: 0;
   border: 0;
-  border-radius: 9999px;
+  border-radius: 16px 0 0 16px;
   background: linear-gradient(180deg, color-mix(in srgb, var(--t-panel) 70%, white) 0%, color-mix(in srgb, var(--t-ink) 22%, var(--t-panel)) 100%);
   box-shadow:
-    0 10px 22px -10px rgb(var(--shadow-rgb) / 0.6),
+    -6px 8px 16px -8px rgb(var(--shadow-rgb) / 0.6),
     inset 0 1px 0 rgb(255 255 255 / 0.35),
     inset 0 -1px 0 rgb(0 0 0 / 0.25);
   touch-action: manipulation;
@@ -398,7 +415,7 @@ html[data-theme="dark"] .theme-switch {
 .theme-switch-well {
   position: absolute;
   inset: 3px;
-  border-radius: 9999px;
+  border-radius: 13px 0 0 13px;
   overflow: hidden;
   background: color-mix(in srgb, var(--t-bg) 78%, var(--t-ink) 22%);
   box-shadow: inset 0 3px 6px rgb(0 0 0 / 0.35), inset 0 -1px 0 rgb(255 255 255 / 0.25);
@@ -410,24 +427,24 @@ html[data-theme="dark"] .theme-switch-well {
 .theme-switch-glow {
   position: absolute;
   inset: 0;
-  background: radial-gradient(circle at 14px 50%, color-mix(in srgb, var(--t-accent) 25%, transparent), transparent 60%);
+  background: radial-gradient(circle at 50% 12px, color-mix(in srgb, var(--t-accent) 25%, transparent), transparent 60%);
   transition: translate 500ms cubic-bezier(.2,.7,.2,1);
 }
-html[data-theme="dark"] .theme-switch-glow { translate: 34px 0; }
+html[data-theme="dark"] .theme-switch-glow { translate: 0 32px; }
 
 .theme-switch-sun,
 .theme-switch-moon {
   position: absolute;
-  top: 50%;
-  width: 12px;
-  height: 12px;
-  translate: 0 -50%;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  translate: -50% -50%;
   color: color-mix(in srgb, var(--t-ink) 35%, transparent);
   filter: drop-shadow(0 1px 0 rgb(255 255 255 / 0.35));
   transition: color 350ms cubic-bezier(.2,.7,.2,1), filter 350ms cubic-bezier(.2,.7,.2,1);
 }
-.theme-switch-sun { left: 9px; }
-.theme-switch-moon { right: 9px; }
+.theme-switch-sun { top: 12px; }
+.theme-switch-moon { top: 44px; }
 html[data-theme="light"] .theme-switch-sun {
   color: var(--t-accent);
   filter: drop-shadow(0 0 4px var(--t-accent));
@@ -440,10 +457,10 @@ html[data-theme="dark"] .theme-switch-moon {
 .theme-switch-thumb {
   position: absolute;
   z-index: 1;
-  top: 3px;
-  left: 3px;
-  width: 28px;
-  height: 28px;
+  top: 4px;
+  left: 4px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
   background:
     radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 42%),
@@ -461,7 +478,7 @@ html[data-theme="dark"] .theme-switch-thumb {
   background:
     radial-gradient(circle at 32% 26%, rgb(255 255 255 / 0.9), rgb(255 255 255 / 0) 42%),
     conic-gradient(from 210deg, #6a6a6a, #2b2b2b, #8a8a8a, #333333, #6a6a6a);
-  translate: 34px 0;
+  translate: 0 32px;
 }
 .theme-switch-thumb::before {
   content: "";
@@ -472,7 +489,7 @@ html[data-theme="dark"] .theme-switch-thumb {
   opacity: 0.55;
 }
 .theme-switch:active .theme-switch-thumb {
-  scale: 1.06 0.94;
+  scale: 0.94 1.06;
   box-shadow:
     0 2px 4px rgb(0 0 0 / 0.4),
     inset 0 1px 0 rgb(255 255 255 / 0.7),
@@ -483,9 +500,9 @@ html[data-theme="dark"] .theme-switch-thumb {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 6px;
-  height: 6px;
-  margin: -3px 0 0 -3px;
+  width: 5px;
+  height: 5px;
+  margin: -2.5px 0 0 -2.5px;
   border-radius: 9999px;
   background: var(--t-accent);
   box-shadow: 0 0 6px 1px var(--t-accent), inset 0 1px 1px rgb(255 255 255 / 0.6);

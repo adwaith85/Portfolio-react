@@ -92,7 +92,7 @@ export const content = {
       tech: ["React", "CSS", "Tailwind CSS", "Node.js", "Express.js", "MongoDB", "Cashfree"],
       demo: "https://shop-cart.adwaid.online",
       github: "https://github.com/adwaith85/project-Ecommerce-",
-      image: "e-commerce.png",
+      image: "e-commerce.webp",
     },
     {
       title: "Gonnado: To-Do App",
@@ -100,7 +100,7 @@ export const content = {
       tech: ["React", "Node.js", "Express.js", "MongoDB", "AWS"],
       demo: "https://todo.adwaid.online",
       github: "https://github.com/adwaith85/To-Do-App",
-      image: "todo.png",
+      image: "todo.webp",
     },
     {
       title: "Uber Clone: Rider App",
@@ -108,7 +108,7 @@ export const content = {
       tech: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Leaflet"],
       demo: "https://oober.adwaid.online",
       github: "https://github.com/adwaith85/Project-Uber",
-      image: "uber.png",
+      image: "uber.webp",
     },
     {
       title: "Uber Clone: Driver App",
@@ -116,7 +116,7 @@ export const content = {
       tech: ["React", "Node.js", "Express.js", "MongoDB", "Socket.IO", "Leaflet"],
       demo: "https://oober-driver.adwaid.online",
       github: "https://github.com/adwaith85/Project-Uber",
-      image: "uber-driver.png",
+      image: "uber-driver.webp",
     },
     {
       title: "Talkies: Chat App",
@@ -124,7 +124,7 @@ export const content = {
       tech: ["React Native", "Node.js", "Express.js", "MySQL", "Docker"],
       demo: "",
       github: "https://github.com/adwaith85/Chat-App",
-      image: "chat-app.jpg",
+      image: "chat-app.webp",
     },
     {
       title: "Genmise: Online Store Builder",
@@ -132,7 +132,7 @@ export const content = {
       tech: ["React", "TypeScript", "Node.js", "MongoDB", "AWS"],
       demo: "https://genmise.adwaid.online",
       github: "https://github.com/4bjith/GroupProject-OnlineStore",
-      image: "genmise.png",
+      image: "genmise.webp",
     },
   ],
 

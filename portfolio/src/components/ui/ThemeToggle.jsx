@@ -336,25 +336,41 @@ export default function ThemeToggle() {
         aria-checked={theme === "dark"}
         aria-label="Dark mode"
         data-cursor-hover
-        onClick={() => toggle(thumbRef.current || switchRef.current)}
+        onClick={() => {
+          try { navigator.vibrate?.(8); } catch {}
+          toggle(thumbRef.current || switchRef.current);
+        }}
         className="theme-switch fixed z-[60] lg:hidden"
       >
-        <svg viewBox="0 0 24 24" className="theme-switch-icon theme-switch-sun" aria-hidden="true">
-          <circle cx="12" cy="12" r="4" fill="var(--t-detail)" />
-          <g stroke="var(--t-detail)" strokeWidth="1.6" strokeLinecap="round">
+        <span className="theme-switch-well" aria-hidden="true">
+          <span className="theme-switch-glow" />
+          <svg
+            className="theme-switch-sun"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="12" r="4" />
             <path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4" />
-          </g>
-        </svg>
-        <svg viewBox="0 0 24 24" className="theme-switch-icon theme-switch-moon" aria-hidden="true">
-          <path
-            d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z"
-            fill="var(--t-detail)"
-            stroke="var(--t-accent)"
-            strokeWidth="1.4"
+          </svg>
+          <svg
+            className="theme-switch-moon"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
             strokeLinejoin="round"
-          />
-        </svg>
-        <span ref={thumbRef} className="theme-switch-thumb" aria-hidden="true" />
+            aria-hidden="true"
+          >
+            <path d="M20 14.2A8.2 8.2 0 0 1 9.8 4 8.4 8.4 0 1 0 20 14.2Z" />
+          </svg>
+        </span>
+        <span ref={thumbRef} className="theme-switch-thumb" aria-hidden="true">
+          <span className="theme-switch-led" />
+        </span>
       </button>
     </>,
     document.body

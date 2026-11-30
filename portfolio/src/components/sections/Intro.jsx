@@ -1626,9 +1626,25 @@ export default function Intro() {
 
       <p
         aria-hidden="true"
-        className="pointer-events-none absolute right-[76px] top-[calc(env(safe-area-inset-top,0px)+12px)] z-[5] flex h-7 items-center text-[9.5px] font-semibold uppercase leading-none tracking-[0.14em] text-ink/70 lg:hidden"
+        className="pointer-events-none absolute right-[92px] top-[calc(env(safe-area-inset-top,0px)+12px)] z-[5] flex h-7 items-center text-[9.5px] font-semibold uppercase leading-none tracking-[0.14em] text-ink/70 lg:hidden"
       >
         Feel on big screen
+      </p>
+      <p
+        aria-hidden="true"
+        className="intro-scroll-hint pointer-events-none absolute z-[5] hidden items-center gap-2 whitespace-nowrap text-[10px] font-semibold uppercase leading-none tracking-[0.18em] text-ink/60 lg:flex [@media(max-height:560px)]:hidden"
+      >
+        <span>Scroll slowly to feel every section</span>
+        <svg viewBox="0 0 24 24" className="intro-scroll-hint-arrow size-2.5 shrink-0" aria-hidden="true">
+          <path
+            d="M12 4v14M6 13l6 6 6-6"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.8"
+            strokeLinecap="round"
+            strokeLinejoin="round"
+          />
+        </svg>
       </p>
 
       {/* dust canvas: the powder the photo turns into while you scroll (clipped to this section) */}

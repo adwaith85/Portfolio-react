@@ -373,6 +373,38 @@ export function getTheme() {
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }
 
+/* The tab icon follows the same tokens as the page. */
+function applyFavicon(mode) {
+  if (typeof document === "undefined") return;
+  const styles = getComputedStyle(document.documentElement);
+  const token = (name) => styles.getPropertyValue(name).trim();
+  const badge = mode === "dark" ? token("--t-bg") : token("--t-panel");
+  const ink = token("--t-ink");
+  const dot = token("--t-pine");
+
+  let link = document.getElementById("site-icon");
+  const outline =
+    mode === "dark"
+      ? ""
+      : `<rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="${ink}" stroke-opacity="0.35" stroke-width="2"/>`;
+  const svg =
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+    `<rect x="0" y="0" width="64" height="64" rx="16" fill="${badge}"/>` +
+    outline +
+    `<path d="M12 49 L27 15 L42 49" fill="none" stroke="${ink}" stroke-width="9" stroke-linejoin="miter" stroke-linecap="butt"/>` +
+    `<path d="M19 38 H35" stroke="${ink}" stroke-width="7" stroke-linecap="butt"/>` +
+    `<circle cx="51" cy="46" r="5.5" fill="${dot}"/></svg>`;
+
+  if (!link) {
+    link = document.createElement("link");
+    link.id = "site-icon";
+    link.rel = "icon";
+    link.type = "image/svg+xml";
+    document.head.appendChild(link);
+  }
+  link.setAttribute("href", `data:image/svg+xml,${encodeURIComponent(svg)}`);
+}
+
 export function setTheme(mode, originElement = null) {
   const next = mode === "dark" ? "dark" : "light";
   const root = document.documentElement;
@@ -381,6 +413,7 @@ export function setTheme(mode, originElement = null) {
   root.style.backgroundColor = bg;
   if (document.body) document.body.style.backgroundColor = bg;
   document.querySelector('meta[name="theme-color"]')?.setAttribute("content", bg);
+  applyFavicon(next);
   try {
     localStorage.setItem(STORAGE_KEY, next);
   } catch {

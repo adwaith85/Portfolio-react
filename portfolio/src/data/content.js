@@ -47,7 +47,7 @@ export const content = {
       { value: "6", label: "Projects built" },
       { value: "5", label: "Live demos" },
       { value: "6", label: "Months MERN training" },
-      { value: "8", label: "Months internship" },
+      { value: "6", label: "Months internship" },
     ],
   },
 
@@ -386,7 +386,7 @@ export const content = {
       counters: [
         { value: 5, label: "Projects built" },
         { value: 4, label: "Live demos" },
-        { value: 8, label: "Months internship" },
+        { value: 6, label: "Months internship" },
         { value: 6, label: "Months MERN training" },
       ],
     },

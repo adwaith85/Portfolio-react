@@ -33,7 +33,7 @@ gsap.registerPlugin(ScrollTrigger);
 const scheduleRefresh = () => safeRefresh(90);
 
 const reconcilers = new Set();
-export const reconcileReveals = () => {
+const reconcileReveals = () => {
   if (isScrollLocked()) return;
   reconcilers.forEach((fn) => fn());
 };
@@ -49,7 +49,7 @@ const startRatio = (value, fallback) => {
   return m ? Number(m[1]) / 100 : fallback;
 };
 
-export function isInViewport(el, margin = 0) {
+function isInViewport(el, margin = 0) {
   if (!el) return false;
   const r = el.getBoundingClientRect();
   return r.bottom > -margin && r.top < window.innerHeight + margin;
@@ -135,32 +135,6 @@ export function cursorType(
   if (click) tl.add(() => swarm.click(i), at + travel);
   tl.add(typeReveal(el, { duration, smooth, agent: i }), at + travel + 0.05);
   return at + travel + duration + 0.05;
-}
-
-/*
-  Cursor clicks an image / box and opens it with a clip-path wipe.
-  The caller sets the initial clipped state.
-*/
-export function cursorOpen(
-  tl,
-  i,
-  el,
-  { at = 0, duration = 0.5, travel = 0.12, from = "inset(0% 0% 100% 0%)" } = {}
-) {
-  if (!el) return at;
-  tl.add(swarm.moveTo(i, el, { duration: travel, offset: { x: 0.5, y: 0.15 } }), at);
-  tl.add(() => swarm.click(i), at + travel);
-  tl.fromTo(
-    el,
-    { clipPath: from, autoAlpha: 1 },
-    {
-      clipPath: "inset(0% 0% 0% 0%)",
-      duration,
-      ease: "power2.inOut",
-    },
-    at + travel
-  );
-  return at + travel + duration;
 }
 
 /*

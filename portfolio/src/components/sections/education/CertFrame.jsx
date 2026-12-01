@@ -23,6 +23,7 @@ export default function CertFrame({ item, active, onOpen }) {
         {src && !broken ? (
           <img
             className="edu-cert-img"
+            draggable="false"
             src={src}
             alt={item.title}
             width={w}

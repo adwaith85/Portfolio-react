@@ -300,7 +300,7 @@ const FOOTER_STYLE = `
 
 let removedCursors = null;
 
-/* exactly the 20 build cursors: never the pointer-follow hover cursor */
+/* exactly the 20 build cursors */
 function agentIds() {
   return AGENTS.filter((i) => swarm.els([i]).length);
 }
@@ -308,7 +308,6 @@ function agentIds() {
 /* every cursor leaves with the footer build */
 function hideAllCursors() {
   swarm.dismiss(agentIds());
-  swarm.hoverEnd();
 }
 
 /* the build is finished: take all 20 cursor nodes out of the DOM */

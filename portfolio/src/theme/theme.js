@@ -355,7 +355,7 @@ const cssFor = (mode) => {
   return `:root[data-theme="${mode}"]{${decls.join(";")}}`;
 };
 
-export const themeCss =
+const themeCss =
   cssFor("light") +
   cssFor("dark") +
   `@media (max-width: ${sectionHeading.breakpoint}){` +
@@ -370,7 +370,7 @@ if (typeof document !== "undefined" && !document.getElementById("theme-vars")) {
   document.head.appendChild(style);
 }
 
-export function getTheme() {
+function getTheme() {
   if (typeof document === "undefined") return "light";
   return document.documentElement.dataset.theme === "dark" ? "dark" : "light";
 }

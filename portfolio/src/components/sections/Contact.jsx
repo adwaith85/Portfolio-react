@@ -28,7 +28,7 @@ gsap.registerPlugin(ScrollTrigger);
    Examples: "https://formspree.io/f/xxxxxxx"
              "https://api.web3forms.com/submit"
    ============================================================ */
-const FORM_ENDPOINT = "";
+const FORM_ENDPOINT = "https://formsubmit.co/ajax/56128792a93edbfd931e732b97ef856c";
 
 /* Some services need an extra field (for example Web3Forms needs an access key).
    Add it here if your service requires it, otherwise leave it empty.
@@ -62,8 +62,6 @@ const AGENTS = [0, 1];
 const OUTRO = 0.35;
 
 /* ---------- small helpers ---------- */
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
 const prefersReduced = () =>
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -436,16 +434,11 @@ export default function Contact() {
   }, []);
 
   const requestMessage = useCallback(async (payload) => {
-    if (!FORM_ENDPOINT) {
-      console.warn(
-        "Contact form: FORM_ENDPOINT is empty. Preview mode, no email is sent."
-      );
-      await sleep(1200);
-      return { ok: true };
-    }
+    if (!FORM_ENDPOINT) return { ok: false };
 
     const controller = new AbortController();
     abortRef.current = controller;
+    const timer = setTimeout(() => controller.abort(), 15000);
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -461,6 +454,7 @@ export default function Contact() {
     } catch (error) {
       return { ok: false, error };
     } finally {
+      clearTimeout(timer);
       if (abortRef.current === controller) abortRef.current = null;
     }
   }, []);
@@ -693,12 +687,7 @@ export default function Contact() {
 
     const reduced = prefersReduced();
     let animDone = Promise.resolve();
-    if (reduced) {
-      formRef.current.reset();
-      setMsgLen(0);
-    } else {
-      animDone = playSend();
-    }
+    if (!reduced) animDone = playSend();
 
     const result = honeypot
       ? { ok: true }

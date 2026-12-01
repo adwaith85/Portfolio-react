@@ -698,3 +698,12 @@
 .edu-card .edu-cert-media .label {
   font-size: calc(0.5rem + var(--edu-boost));
 }
+
+.edu-cert-media::after,
+.cert-dialog-media::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  background: transparent;
+}

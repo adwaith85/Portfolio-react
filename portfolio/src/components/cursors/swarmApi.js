@@ -4,15 +4,12 @@ import { agentStore } from "../../engine/agentStore";
 const agents = []; // { wrap, ripple, arrow, tween, claimed }
 const waiting = new Set();
 let ready = false;
-let hoverIdx = -1;
 let introDone = false; // the first-section build has finished (including disabled cases)
 let building = false;
 const PAD = 48;
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-const ARROW_FILTER = "drop-shadow(0 2px 3px rgb(var(--shadow-rgb) / 0.6))";
-const HOVER_FILTER = "drop-shadow(0 0 8px rgb(var(--accent-rgb) / 0.9))";
 
 // While roaming, keep the cursors reasonably spread out. A pure random point
 // lets 20 agents pile up in the same corner, which looks messy. Each agent
@@ -25,7 +22,7 @@ const randomPoint = (self = null) => {
     let crowded = false;
     for (let i = 0; i < agents.length; i++) {
       const a = agents[i];
-      if (!a || a === self || !a.wrap || a.hoverOnly) continue;
+      if (!a || a === self || !a.wrap) continue;
       const ax = Number(gsap.getProperty(a.wrap, "x")) || 0;
       const ay = Number(gsap.getProperty(a.wrap, "y")) || 0;
       if (Math.abs(ax - x) < 52 && Math.abs(ay - y) < 42) {
@@ -49,36 +46,6 @@ function pointOf(target, offset = { x: 0.5, y: 0.5 }) {
   return { x: r.left + r.width * offset.x, y: r.top + r.height * offset.y };
 }
 
-// stop the pointer-follow state on whichever agent currently has it
-function endHover({ roam = true, includeHover = false } = {}) {
-  const i = hoverIdx;
-  const a = agents[i];
-  // section builds call this too; they must not hide the pointer cursor that
-  // the user is actively hovering with.
-  if (a && a.hoverOnly && !includeHover) return;
-  hoverIdx = -1;
-  if (!a || !a.wrap) return;
-  a.hovering = false;
-  gsap.to(a.arrow, {
-    scale: 1,
-    duration: 0.1,
-    ease: "power2.out",
-    overwrite: "auto",
-  });
-  gsap.to(a.wrap, {
-    opacity: 0,
-    duration: 0.1,
-    ease: "power2.out",
-    overwrite: "auto",
-  });
-  gsap.to(a.arrow, {
-    filter: ARROW_FILTER,
-    duration: 0.1,
-    ease: "power2.out",
-  });
-  if (roam && !a.claimed && !a.hoverOnly) swarm.roam(i);
-}
-
 export const swarm = {
   register(list) {
     agents.forEach((a) => {
@@ -86,7 +53,6 @@ export const swarm = {
       gsap.killTweensOf([a.wrap, a.arrow, a.ripple].filter(Boolean));
     });
     agents.length = 0;
-    hoverIdx = -1;
     list.forEach((a) => (a.claimed = false));
     agents.push(...list);
     ready = agents.length > 0;
@@ -107,12 +73,11 @@ export const swarm = {
     return () => waiting.delete(cb);
   },
 
-  // kill and fully hide every build agent. The dedicated hover cursor is left
-  // alone so pointer feedback keeps working. Claimed agents stay claimed so a
+  // kill and fully hide every build agent. Claimed agents stay claimed so a
   // remount or a visibilitychange cannot bring them back by roaming.
   hideAll() {
     agents.forEach((a) => {
-      if (!a || a.hoverOnly) return;
+      if (!a) return;
       if (a.tween) {
         a.tween.kill();
         a.tween = null;
@@ -138,7 +103,7 @@ export const swarm = {
 
   pauseIdle() {
     agents.forEach((a) => {
-      if (!a || a.hoverOnly || a.claimed) return;
+      if (!a || a.claimed) return;
       if (a.tween) a.tween.kill();
       a.tween = null;
       gsap.set(a.wrap, { opacity: 0 });
@@ -149,7 +114,7 @@ export const swarm = {
     if (!Array.isArray(list)) return;
     list.forEach((i) => {
       const a = agents[i];
-      if (!a || a.hoverOnly) return;
+      if (!a) return;
       if (a.tween) a.tween.kill();
       a.tween = null;
       a.claimed = true;
@@ -161,7 +126,7 @@ export const swarm = {
   resumeIdle() {
     if (document.hidden) return;
     agents.forEach((a, i) => {
-      if (!a || a.hoverOnly || a.claimed) return;
+      if (!a || a.claimed) return;
       gsap.set(a.wrap, { visibility: "visible" });
       gsap.to(a.wrap, { opacity: 1, duration: 0.18, overwrite: "auto" });
       swarm.roam(i);
@@ -172,78 +137,10 @@ export const swarm = {
   claim(i) {
     const a = agents[i];
     if (!a) return;
-    if (hoverIdx === i) endHover({ roam: false });
     a.claimed = true;
     if (a.tween) a.tween.kill();
     a.tween = null;
     if (a.wrap) gsap.set(a.wrap, { visibility: "visible", opacity: 1 });
-  },
-
-  // pointer hover: the dedicated hover agent (not leased by any build) chases
-  // the pointer quickly while it is over an interactive target. The chase is
-  // intentionally fast (0.07s) so the cursor
-  // feels attached to the pointer.
-  hoverAt(x, y) {
-    if (document.hidden) return;
-    let a = agents[hoverIdx];
-    if (!a || !a.hoverOnly) {
-      hoverIdx = agents.findIndex((n) => n && n.hoverOnly);
-      a = agents[hoverIdx];
-    }
-    if (!a || !a.wrap) return;
-
-    if (!a.qx) {
-      const opts = { duration: 0.07, ease: "power3.out", force3D: true };
-      a.qx = gsap.quickTo(a.wrap, "x", opts);
-      a.qy = gsap.quickTo(a.wrap, "y", opts);
-    }
-
-    // keep the cursor visible even if a running section build faded it out
-    if (Number(gsap.getProperty(a.wrap, "opacity")) < 0.98) {
-      gsap.to(a.wrap, {
-        opacity: 1,
-        duration: 0.07,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-    }
-
-    if (!a.hovering) {
-      a.hovering = true;
-      gsap.to(a.arrow, {
-        scale: 1.65,
-        duration: 0.16,
-        ease: "power2.out",
-        overwrite: "auto",
-      });
-      if (a.ripple) {
-        gsap.fromTo(
-          a.ripple,
-          { scale: 0.25, opacity: 0.8 },
-          { scale: 1.7, opacity: 0, duration: 0.42, ease: "power2.out" }
-        );
-      }
-      gsap.to(a.arrow, {
-        filter: HOVER_FILTER,
-        duration: 0.16,
-        ease: "power2.out",
-      });
-    }
-
-    a.qx(x);
-    a.qy(y);
-  },
-
-  hoverEnd() {
-    endHover({ includeHover: true });
-  },
-
-  // the build is done with the agent, back to roaming
-  release(i) {
-    const a = agents[i];
-    if (!a) return;
-    a.claimed = false;
-    swarm.roam(i);
   },
 
   click(i) {
@@ -340,7 +237,7 @@ export const swarm = {
   // wander forever: fast moves, random pauses, random clicks
   roam(i) {
     const a = agents[i];
-    if (!a || a.claimed || a.hoverOnly) return;
+    if (!a || a.claimed) return;
     const step = () => {
       const p = randomPoint(a);
       const tl = gsap.timeline({ onComplete: step });
@@ -362,33 +259,18 @@ export const swarm = {
     step();
   },
 
-  roamAll() {
-    agents.forEach((_, i) => swarm.roam(i));
-  },
-
   // fade every cursor out and stop them. Returns a timeline to add to a build.
   fadeOut(duration = 0.5) {
     const tl = gsap.timeline();
-    const wraps = agents.filter((a) => !a.hoverOnly).map((a) => a.wrap);
+    const wraps = agents.map((a) => a.wrap);
     if (wraps.length) tl.to(wraps, { opacity: 0, duration, ease: "power2.out" });
     tl.add(() => {
       swarm.stopAll();
       agents.forEach((a) => {
-        if (!a.hoverOnly) a.claimed = true;
+        a.claimed = true;
       });
     });
     return tl;
-  },
-
-  // bring the cursors back (for a later section's build)
-  showAll() {
-    agents.forEach((a, i) => {
-      if (a.hoverOnly) return;
-      a.claimed = false;
-      gsap.set(a.wrap, { visibility: "visible" });
-      gsap.to(a.wrap, { opacity: 1, duration: 0.3 });
-      swarm.roam(i);
-    });
   },
 
   // the DOM elements of some agents, so a build can fade them with GSAP
@@ -436,7 +318,6 @@ export const swarm = {
   // hide/show every cursor without touching its opacity (used for scroll-back)
   setVisible(v) {
     agents.forEach((a) => {
-      if (a.hoverOnly) return;
       // A claimed agent has finished its build (or belongs to another section).
       // Never let a tab switch or remount bring it back.
       if (v && a.claimed) return;
@@ -444,15 +325,4 @@ export const swarm = {
     });
   },
 
-  // a new section takes all cursors: stop roaming, make them invisible and idle
-  takeOver() {
-    endHover({ roam: false });
-    agents.forEach((a) => {
-      if (a.hoverOnly) return;
-      if (a.tween) a.tween.kill();
-      a.tween = null;
-      a.claimed = true;
-      gsap.set(a.wrap, { opacity: 0 });
-    });
-  },
 };

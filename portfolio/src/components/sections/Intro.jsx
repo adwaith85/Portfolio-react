@@ -307,6 +307,7 @@ function Photo({ kind }) {
     <div data-stack className="relative h-full" style={opaque ? OPAQUE_MASK : undefined}>
       <img
         data-real
+        draggable="false"
         src="/photo.webp"
         alt="Adwaith A Kumar"
         className="relative block h-full w-auto max-w-none opacity-100"
@@ -314,6 +315,7 @@ function Photo({ kind }) {
       />
       <img
         data-sketch
+        draggable="false"
         src="/photo.webp"
         alt=""
         aria-hidden="true"
@@ -1246,19 +1248,10 @@ export default function Intro() {
     const allSel = (s) => [...el.querySelectorAll(s)];
     let tl = null;
     let watchdog = null;
-    let started = false;
     let cancelled = false;
     let off = () => {};
     let timer = null;
-    let fontReady = false;
-    let swarmReady = false;
     const timeouts = [];
-
-    const after = (ms, fn) => {
-      const id = setTimeout(fn, ms);
-      timeouts.push(id);
-      return id;
-    };
 
     const showFinalState = () => {
       gsap.set(allSel(HIDE_SEL), { clearProps: "opacity,visibility,autoAlpha" });

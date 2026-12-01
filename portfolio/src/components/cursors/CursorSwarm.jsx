@@ -7,12 +7,10 @@ import useAgentsEnabled from "../../engine/useAgentsEnabled";
 
 const rand = (a, b) => a + Math.random() * (b - a);
 
-function Agent({ name, color, label, hoverOnly = false, innerRef }) {
+function Agent({ name, color, label }) {
   return (
     <div
-      ref={innerRef}
       data-agent
-      data-hover-cursor={hoverOnly ? "" : undefined}
       className="fixed left-0 top-0 opacity-0 will-change-transform"
     >
       <span
@@ -50,11 +48,10 @@ function Agent({ name, color, label, hoverOnly = false, innerRef }) {
 
 function Swarm() {
   const root = useRef(null);
-  const hoverCursor = useRef(null);
 
   useEffect(() => {
     const nodes = [
-      ...root.current.querySelectorAll("[data-agent]:not([data-hover-cursor])"),
+      ...root.current.querySelectorAll("[data-agent]"),
     ];
     const list = nodes.map((wrap) => ({
       wrap,
@@ -63,20 +60,6 @@ function Swarm() {
       tween: null,
       claimed: false,
     }));
-
-    // A dedicated cursor for pointer hover. It is not part of the 20 build
-    // agents, so a running scroll reveal can never steal or hide it.
-    const hoverNode = hoverCursor.current;
-    const hoverEntry = hoverNode
-      ? {
-          wrap: hoverNode,
-          ripple: hoverNode.querySelector("[data-ripple]"),
-          arrow: hoverNode.querySelector("[data-arrow]"),
-          tween: null,
-          claimed: true,
-          hoverOnly: true,
-        }
-      : null;
 
     // A resize across the agents breakpoint remounts this component. Once the
     // intro has finished, the cursors must stay gone instead of fading in and
@@ -101,7 +84,7 @@ function Swarm() {
     }, root);
 
       // registering last: this is what lets a waiting build start
-    swarm.register(hoverEntry ? [...list, hoverEntry] : list);
+    swarm.register(list);
 
     // register() resets claimed=false, so re-apply the intended state afterwards
     if (done) {
@@ -123,7 +106,6 @@ function Swarm() {
     const onVisibility = () => {
       if (document.hidden) {
         swarm.pauseIdle();
-        swarm.hoverEnd();
         swarm.setVisible(false);
       } else {
         // resumeIdle() only revives unclaimed agents, and setVisible() never
@@ -137,52 +119,9 @@ function Swarm() {
 
     return () => {
       document.removeEventListener("visibilitychange", onVisibility);
-      swarm.hoverEnd();
       swarm.stopAll();
       swarm.register([]);
       ctx.revert();
-    };
-  }, []);
-
-  /* pointer hover: when the pointer is over [data-cursor-hover], a free agent
-     chases it quickly and grows, so the swarm reacts to headings, text, chips,
-     photo cards and every other marked element. */
-  useEffect(() => {
-    if (!window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const el = root.current;
-    if (!el) return;
-
-    let active = null;
-    const onMove = (e) => {
-      const hit =
-        e.target instanceof Element
-          ? e.target.closest(
-              '[data-cursor-hover], a[href], button:not(:disabled), [role="button"], input, select, textarea, summary'
-            )
-          : null;
-      if (hit !== active) {
-        active = hit;
-        el.classList.toggle("swarm-hover", Boolean(hit));
-      }
-      if (hit) swarm.hoverAt(e.clientX, e.clientY);
-      else swarm.hoverEnd();
-    };
-
-    const onLeave = () => {
-      active = null;
-      el.classList.remove("swarm-hover");
-      swarm.hoverEnd();
-    };
-
-    window.addEventListener("pointermove", onMove, { passive: true });
-    window.addEventListener("blur", onLeave);
-    document.addEventListener("mouseleave", onLeave);
-
-    return () => {
-      window.removeEventListener("pointermove", onMove);
-      window.removeEventListener("blur", onLeave);
-      document.removeEventListener("mouseleave", onLeave);
-      swarm.hoverEnd();
     };
   }, []);
 
@@ -195,8 +134,6 @@ function Swarm() {
       {AGENTS.map((a) => (
         <Agent key={a.name} {...a} />
       ))}
-      {/* pointer-follow cursor: hidden until the pointer is over a marked element */}
-      <Agent name="Pointer" color="rgb(var(--cursor-rgb))" hoverOnly innerRef={hoverCursor} />
     </div>
   );
 }

@@ -45,17 +45,6 @@ export function safeRefresh(delay = 90) {
   globalRefreshTimer = setTimeout(run, delay);
 }
 
-export function scrollToTop() {
-  if (lenisInstance) {
-    lenisInstance.scrollTo(0, {
-      duration: 1.8,
-      easing: (t) => 1 - Math.pow(1 - t, 4),
-    });
-  } else {
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  }
-}
-
 export function scrollToId(id) {
   if (id === "home") {
     if (lenisInstance) lenisInstance.scrollTo(0);

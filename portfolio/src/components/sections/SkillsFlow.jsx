@@ -70,7 +70,7 @@ const extraItems = {
   Linux: { name: "Linux", slug: "linux" },
 };
 
-export const techItem = (name) =>
+const techItem = (name) =>
   byName[name] ||
   extraItems[name] || { name, abbr: extraAbbr[name] || name.slice(0, 2) };
 

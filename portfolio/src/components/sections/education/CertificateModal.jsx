@@ -119,6 +119,7 @@ export function CertificateModal({ items, index, onClose }) {
             <img
               src={src}
               alt={item.title}
+              draggable="false"
               className={rotated ? "is-rotated" : ""}
               decoding="async"
               onError={() => setBrokenFor(index)}

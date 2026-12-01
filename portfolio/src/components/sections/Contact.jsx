@@ -28,12 +28,15 @@ gsap.registerPlugin(ScrollTrigger);
    Examples: "https://formspree.io/f/xxxxxxx"
              "https://api.web3forms.com/submit"
    ============================================================ */
-const FORM_ENDPOINT = "https://formsubmit.co/ajax/56128792a93edbfd931e732b97ef856c";
+const FORM_ENDPOINT = "https://api.web3forms.com/submit";
 
 /* Some services need an extra field (for example Web3Forms needs an access key).
    Add it here if your service requires it, otherwise leave it empty.
    Example: { access_key: "YOUR_KEY" } */
-const FORM_EXTRA_FIELDS = {};
+const FORM_EXTRA_FIELDS = { access_key: "d5578644-9c9e-4128-88e4-95b7609a6bc5" };
+
+const failText = (reason) =>
+  reason ? `Failed: ${String(reason).slice(0, 70)}` : "Failed. Try again.";
 
 const ROW_MQ = "(min-width: 1024px), (orientation: landscape) and (min-width: 640px) and (max-height: 560px)";
 const STACK_MQ = "(max-width: 1023.98px) and (not ((orientation: landscape) and (min-width: 640px) and (max-height: 560px)))";
@@ -375,6 +378,7 @@ export default function Contact() {
   const statusRef = useRef(null);
   const pointRef = useRef(null);
   const savedRef = useRef(null);
+  const failReasonRef = useRef("");
   const sendTlRef = useRef(null);
   const spinRef = useRef(null);
   const holdRef = useRef(null);
@@ -434,11 +438,11 @@ export default function Contact() {
   }, []);
 
   const requestMessage = useCallback(async (payload) => {
-    if (!FORM_ENDPOINT) return { ok: false };
+    if (!FORM_ENDPOINT) return { ok: false, reason: "Form endpoint is not configured." };
 
     const controller = new AbortController();
     abortRef.current = controller;
-    const timer = setTimeout(() => controller.abort(), 15000);
+    const timer = setTimeout(() => controller.abort(), 10000);
     try {
       const res = await fetch(FORM_ENDPOINT, {
         method: "POST",
@@ -450,9 +454,19 @@ export default function Contact() {
         signal: controller.signal,
       });
       const data = await res.json().catch(() => ({}));
-      return { ok: res.ok && data.success !== false };
+      const rejected = !res.ok || String(data.success).toLowerCase() === "false";
+      if (rejected) {
+        return { ok: false, reason: data.message || `Server responded ${res.status}.` };
+      }
+      return { ok: true };
     } catch (error) {
-      return { ok: false, error };
+      return {
+        ok: false,
+        reason: error?.name === "AbortError"
+          ? "Request timed out."
+          : "Request blocked or server unreachable.",
+        error,
+      };
     } finally {
       clearTimeout(timer);
       if (abortRef.current === controller) abortRef.current = null;
@@ -627,7 +641,7 @@ export default function Contact() {
     tl.to(shape, { x: 4, duration: 0.05 }, 0.15);
     tl.to(shape, { x: 0, duration: 0.05 }, 0.2);
     tl.call(() => {
-      statusEl.textContent = "Failed. Try again.";
+      statusEl.textContent = failText(failReasonRef.current);
       statusEl.style.color = "var(--t-accent-hover)";
     }, [], 0.05);
     tl.fromTo(statusEl, { autoAlpha: 0, y: 4 }, { autoAlpha: 1, y: 0, duration: 0.3, ease: "power2.out" }, 0.05);
@@ -696,11 +710,23 @@ export default function Contact() {
           name,
           email,
           message,
-          _replyto: email,
+          replyto: email,
           subject: `New portfolio message from ${name}`,
+          from_name: name,
+          sent_at_ist: new Date().toLocaleString("en-IN", {
+            timeZone: "Asia/Kolkata",
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+            hour: "2-digit",
+            minute: "2-digit",
+            hour12: true,
+          }) + " IST",
+          visitor_timezone: Intl.DateTimeFormat().resolvedOptions().timeZone || "unknown",
         });
 
     if (!mountedRef.current) return;
+    failReasonRef.current = result.reason || "";
     if (!reduced) await animDone;
     if (!mountedRef.current) return;
 
@@ -734,7 +760,7 @@ export default function Contact() {
       });
       const statusEl = statusRef.current;
       if (statusEl) {
-        statusEl.textContent = "Failed. Try again.";
+        statusEl.textContent = failText(failReasonRef.current);
         statusEl.style.color = "var(--t-accent-hover)";
         gsap.set(statusEl, { autoAlpha: 1, y: 0 });
         holdRef.current = gsap.delayedCall(3, () => {
@@ -1242,7 +1268,7 @@ export default function Contact() {
                   <p
                     ref={statusRef}
                     aria-hidden="true"
-                    className="contact-status mt-1 h-5 text-center text-[0.85rem] font-semibold tracking-wide text-ink"
+                    className="contact-status mt-1 min-h-[1.25rem] text-center text-[0.85rem] font-semibold tracking-wide text-ink"
                     style={{ opacity: 0 }}
                   />
 
